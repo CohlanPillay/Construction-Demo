@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IronEdge Plant Hire — Heavy Equipment Rental</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #0D0D0D;
+    --steel: #1A1E24;
+    --steel-mid: #252C36;
+    --steel-light: #3A4455;
+    --orange: #E8610A;
+    --orange-light: #FF7A24;
+    --cream: #F5F0E8;
+    --gray: #9DA8B5;
+    --white: #FFFFFF;
+    --border: rgba(255,255,255,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--steel); color: var(--cream); overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(13,13,13,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--white); letter-spacing: 0.04em; }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange-light); }
+  .nav-cta { background: var(--orange); color: var(--white) !important; padding: 0.55rem 1.4rem; font-size: 0.78rem !important; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--orange-light) !important; }
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 3rem 4rem; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: linear-gradient(to right, rgba(13,13,13,0.93) 45%, rgba(13,13,13,0.45) 100%), url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600&q=80') center/cover no-repeat; }
+  .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, var(--steel) 100%); }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 1.2rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 2px; background: var(--orange); }
+  .hero-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(3.5rem, 7vw, 7rem); font-weight: 800; line-height: 0.95; text-transform: uppercase; color: var(--white); margin-bottom: 1.5rem; }
+  .hero-title .accent { color: var(--orange); display: block; }
+  .hero-sub { font-size: 1rem; font-weight: 300; color: rgba(245,240,232,0.7); line-height: 1.75; max-width: 480px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-orange { background: var(--orange); color: var(--white); padding: 0.9rem 2.4rem; text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s; display: inline-block; }
+  .btn-orange:hover { background: var(--orange-light); }
+  .btn-ghost { color: var(--cream); padding: 0.9rem 2.4rem; border: 1px solid rgba(245,240,232,0.3); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .stat-val { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--orange); }
+  .stat-label { font-size: 0.72rem; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.1rem; }
+  .ticker { background: var(--orange); overflow: hidden; padding: 0.65rem 0; }
+  .ticker-inner { display: flex; white-space: nowrap; animation: ticker 22s linear infinite; }
+  .ticker-item { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); padding: 0 2.5rem; }
+  .ticker-item::after { content: ' \25C6 '; opacity: 0.5; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  section { padding: 6rem 3rem; }
+  .section-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--orange); }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; text-transform: uppercase; color: var(--white); line-height: 1.0; margin-bottom: 1rem; }
+  .section-sub { font-size: 0.95rem; font-weight: 300; color: var(--gray); line-height: 1.75; max-width: 560px; }
+  .equipment-section { background: var(--black); }
+  .equipment-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+  .equipment-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .equip-card { background: var(--steel-mid); border: 1px solid var(--border); overflow: hidden; transition: transform 0.3s, border-color 0.3s; }
+  .equip-card:hover { transform: translateY(-4px); border-color: rgba(232,97,10,0.4); }
+  .equip-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 5rem; position: relative; overflow: hidden; background: #111519; }
+  .equip-img::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60%; background: linear-gradient(to top, rgba(232,97,10,0.08), transparent); }
+  .equip-badge { position: absolute; top: 1rem; left: 1rem; background: var(--orange); color: var(--white); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.8rem; }
+  .equip-body { padding: 1.5rem; }
+  .equip-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 800; text-transform: uppercase; color: var(--white); margin-bottom: 0.3rem; }
+  .equip-model { font-size: 0.75rem; color: var(--orange); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .equip-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.65; margin-bottom: 1.2rem; }
+  .equip-specs { display: flex; gap: 1.2rem; margin-bottom: 1.2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .spec-val { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--white); }
+  .spec-key { font-size: 0.65rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; }
+  .equip-footer { display: flex; justify-content: space-between; align-items: center; }
+  .equip-rate { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--orange); }
+  .equip-rate span { font-size: 0.7rem; color: var(--gray); font-family: 'Barlow', sans-serif; font-weight: 400; }
+  .enquire-btn { background: transparent; border: 1px solid rgba(232,97,10,0.5); color: var(--orange); padding: 0.5rem 1.2rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, border-color 0.2s; font-family: 'Barlow', sans-serif; }
+  .enquire-btn:hover { background: var(--orange); color: var(--white); border-color: var(--orange); }
+  .why-section { background: var(--steel); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .why-card { background: var(--steel-mid); padding: 2rem 1.5rem; border: 1px solid var(--border); transition: border-color 0.2s; }
+  .why-card:hover { border-color: rgba(232,97,10,0.3); }
+  .why-num { font-family: 'Barlow Condensed', sans-serif; font-size: 3rem; font-weight: 800; color: rgba(232,97,10,0.2); line-height: 1; margin-bottom: 1rem; }
+  .why-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800; text-transform: uppercase; color: var(--white); margin-bottom: 0.6rem; }
+  .why-text { font-size: 0.82rem; color: var(--gray); line-height: 1.7; }
+  .reviews-section { background: var(--black); }
+  .rating-display { display: flex; align-items: center; gap: 1.5rem; margin: 2rem 0 2.5rem; }
+  .rating-big { font-family: 'Barlow Condensed', sans-serif; font-size: 5rem; font-weight: 800; color: var(--white); line-height: 1; }
+  .stars-row { color: var(--orange); font-size: 1.2rem; letter-spacing: 3px; }
+  .rating-sub { font-size: 0.75rem; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.3rem; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .review-card { background: var(--steel-mid); border: 1px solid var(--border); padding: 1.5rem; transition: border-color 0.2s; }
+  .review-card:hover { border-color: rgba(232,97,10,0.25); }
+  .review-stars { color: var(--orange); font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 0.75rem; }
+  .review-text { font-size: 0.875rem; color: rgba(245,240,232,0.75); line-height: 1.7; font-style: italic; margin-bottom: 1.2rem; }
+  .review-author { display: flex; align-items: center; gap: 0.75rem; }
+  .author-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--steel-light); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; color: var(--orange); font-family: 'Barlow Condensed', sans-serif; flex-shrink: 0; }
+  .author-name { font-size: 0.78rem; font-weight: 500; color: var(--white); }
+  .author-role { font-size: 0.7rem; color: var(--gray); margin-top: 0.1rem; }
+  .contact-section { background: var(--steel-mid); border-top: 1px solid var(--border); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-info-block { margin-bottom: 1.5rem; }
+  .contact-label { font-size: 0.68rem; color: var(--gray); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.35rem; }
+  .contact-val { font-size: 1rem; color: var(--white); }
+  .contact-val a { color: var(--orange); text-decoration: none; }
+  .contact-val a:hover { color: var(--orange-light); text-decoration: underline; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.72rem; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; }
+  .form-input { background: var(--black); border: 1px solid var(--border); color: var(--cream); padding: 0.7rem 1rem; font-size: 0.88rem; font-family: 'Barlow', sans-serif; outline: none; transition: border-color 0.2s; }
+  .form-input:focus { border-color: var(--orange); }
+  .form-input::placeholder { color: #3A4455; }
+  textarea.form-input { resize: vertical; min-height: 100px; }
+  .form-submit { background: var(--orange); color: var(--white); padding: 0.9rem 2rem; border: none; cursor: pointer; font-family: 'Barlow', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s; align-self: flex-start; }
+  .form-submit:hover { background: var(--orange-light); }
+  .disclaimer-section { background: var(--black); padding: 4rem 3rem; border-top: 1px solid var(--border); }
+  .disclaimer-title { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gray); margin-bottom: 0.8rem; margin-top: 2rem; }
+  .disclaimer-text { font-size: 0.75rem; color: rgba(157,168,181,0.6); line-height: 1.75; max-width: 900px; margin-bottom: 1rem; }
+  .licence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .licence-name { font-size: 0.72rem; font-weight: 500; color: var(--gray); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+  .licence-num { font-size: 0.78rem; color: rgba(157,168,181,0.5); }
+  footer { background: var(--black); border-top: 1px solid var(--border); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--white); }
+  .footer-logo span { color: var(--orange); }
+  .footer-copy { font-size: 0.72rem; color: rgba(157,168,181,0.5); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.72rem; color: var(--gray); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--orange); }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { padding: 100px 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .disclaimer-section { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Iron<span>Edge</span> Plant Hire</div>
+  <ul class="nav-links">
+    <li><a href="#equipment">Equipment</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Cape Town's Plant Hire Specialists</div>
+    <h1 class="hero-title">
+      Heavy Duty<br>
+      <span class="accent">Equipment</span>
+      Rental
+    </h1>
+    <p class="hero-sub">Professional-grade construction equipment for daily, weekly, and monthly hire. Fully serviced, operator-ready, and delivered to your site across the Western Cape.</p>
+    <div class="hero-actions">
+      <a href="#equipment" class="btn-orange">View Equipment</a>
+      <a href="#contact" class="btn-ghost">Get a Quote</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">4.2&#9733;</div><div class="stat-label">Google Rating</div></div>
+      <div><div class="stat-val">12+</div><div class="stat-label">Years Operating</div></div>
+      <div><div class="stat-val">200+</div><div class="stat-label">Projects Done</div></div>
+      <div><div class="stat-val">24/7</div><div class="stat-label">Support</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Excavators</span>
+    <span class="ticker-item">Cranes</span>
+    <span class="ticker-item">Wheel Loaders</span>
+    <span class="ticker-item">Rock Drills</span>
+    <span class="ticker-item">Daily &amp; Weekly Hire</span>
+    <span class="ticker-item">Western Cape Delivery</span>
+    <span class="ticker-item">Fully Serviced</span>
+    <span class="ticker-item">Operator Available</span>
+    <span class="ticker-item">Excavators</span>
+    <span class="ticker-item">Cranes</span>
+    <span class="ticker-item">Wheel Loaders</span>
+    <span class="ticker-item">Rock Drills</span>
+    <span class="ticker-item">Daily &amp; Weekly Hire</span>
+    <span class="ticker-item">Western Cape Delivery</span>
+    <span class="ticker-item">Fully Serviced</span>
+    <span class="ticker-item">Operator Available</span>
+  </div>
+</div>
+
+<section class="equipment-section" id="equipment">
+  <div class="equipment-header">
+    <div>
+      <div class="section-label">Available for Hire</div>
+      <h2 class="section-title">Our Equipment</h2>
+      <p class="section-sub">All machines are fully inspected, serviced and insured before dispatch. Operators available on request.</p>
+    </div>
+    <a href="#contact" class="btn-orange">Request Equipment</a>
+  </div>
+  <div class="equipment-grid">
+    <div class="equip-card">
+      <div class="equip-img"><span style="position:relative;z-index:1;">&#127959;</span><div class="equip-badge">Most Hired</div></div>
+      <div class="equip-body">
+        <div class="equip-name">Hydraulic Excavator</div>
+        <div class="equip-model">CAT 320 &middot; 20 Tonne</div>
+        <div class="equip-desc">Ideal for bulk earthworks, trenching, and demolition. GPS grade control and quick-hitch attachment system included.</div>
+        <div class="equip-specs">
+          <div><div class="spec-val">20T</div><div class="spec-key">Op. Weight</div></div>
+          <div><div class="spec-val">1.1m&#179;</div><div class="spec-key">Bucket Cap.</div></div>
+          <div><div class="spec-val">6.7m</div><div class="spec-key">Max Reach</div></div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-rate">R3 500 <span>/ day</span></div>
+          <button class="enquire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire</button>
+        </div>
+      </div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-img"><span style="position:relative;z-index:1;font-size:4rem;">&#128679;</span><div class="equip-badge">Heavy Lift</div></div>
+      <div class="equip-body">
+        <div class="equip-name">Mobile Crane</div>
+        <div class="equip-model">Liebherr LTM 1050 &middot; 50T</div>
+        <div class="equip-desc">50-tonne all-terrain crane for steel erection, precast installations, and precision lifts on tight urban sites.</div>
+        <div class="equip-specs">
+          <div><div class="spec-val">50T</div><div class="spec-key">Max Lift</div></div>
+          <div><div class="spec-val">36m</div><div class="spec-key">Boom</div></div>
+          <div><div class="spec-val">4x4</div><div class="spec-key">Drive</div></div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-rate">R8 200 <span>/ day</span></div>
+          <button class="enquire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire</button>
+        </div>
+      </div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-img"><span style="position:relative;z-index:1;">&#128664;</span><div class="equip-badge">Versatile</div></div>
+      <div class="equip-body">
+        <div class="equip-name">Wheel Loader</div>
+        <div class="equip-model">Komatsu WA320 &middot; 3.2T</div>
+        <div class="equip-desc">Articulated wheel loader for bulk material handling, stockpiling, and site cleanup. Low ground pressure tyres available.</div>
+        <div class="equip-specs">
+          <div><div class="spec-val">3.2T</div><div class="spec-key">Tip Load</div></div>
+          <div><div class="spec-val">1.8m&#179;</div><div class="spec-key">Bucket</div></div>
+          <div><div class="spec-val">160hp</div><div class="spec-key">Power</div></div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-rate">R2 800 <span>/ day</span></div>
+          <button class="enquire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire</button>
+        </div>
+      </div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-img"><span style="position:relative;z-index:1;">&#9881;</span><div class="equip-badge">Specialist</div></div>
+      <div class="equip-body">
+        <div class="equip-name">Hydraulic Rock Drill</div>
+        <div class="equip-model">Atlas Copco ROC D7C</div>
+        <div class="equip-desc">Self-propelled crawler drill rig for surface drilling, blasting, and geotechnical investigations. 89&ndash;127mm bits available.</div>
+        <div class="equip-specs">
+          <div><div class="spec-val">30m</div><div class="spec-key">Max Depth</div></div>
+          <div><div class="spec-val">127mm</div><div class="spec-key">Max Bit</div></div>
+          <div><div class="spec-val">4WD</div><div class="spec-key">Drive</div></div>
+        </div>
+        <div class="equip-footer">
+          <div class="equip-rate">R4 900 <span>/ day</span></div>
+          <button class="enquire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-section" id="why">
+  <div class="section-label">Why Choose Us</div>
+  <h2 class="section-title">Built on Reliability</h2>
+  <p class="section-sub">We don't just rent equipment &mdash; we back every machine with full service support and on-site expertise.</p>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-num">01</div><div class="why-title">Fully Certified Fleet</div><div class="why-text">Every machine holds a current Certificate of Fitness and is inspected before and after each hire period.</div></div>
+    <div class="why-card"><div class="why-num">02</div><div class="why-title">Operator Supply</div><div class="why-text">Need a qualified operator? We supply experienced, safety-trained operators for all equipment categories.</div></div>
+    <div class="why-card"><div class="why-num">03</div><div class="why-title">Site Delivery</div><div class="why-text">We deliver and collect anywhere in the Western Cape. Our team handles all permits for abnormal loads.</div></div>
+    <div class="why-card"><div class="why-num">04</div><div class="why-title">24/7 Breakdown Support</div><div class="why-text">On-call mechanical team available around the clock. 4-hour response time on all breakdowns guaranteed.</div></div>
+  </div>
+</section>
+
+<section class="reviews-section" id="reviews">
+  <div class="section-label">Client Feedback</div>
+  <h2 class="section-title">What Our Clients Say</h2>
+  <div class="rating-display">
+    <div class="rating-big">4.2</div>
+    <div>
+      <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+      <div class="rating-sub">Based on 87 Google Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"Hired the CAT excavator for a 3-week development in Brackenfell. Machine arrived on time, ran without a single issue. The operator supplied was excellent &mdash; professional and safety-conscious throughout."</div>
+      <div class="review-author"><div class="author-avatar">DV</div><div><div class="author-name">Deon van der Merwe</div><div class="author-role">Site Manager, Cape Civil Contractors</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+      <div class="review-text">"Reliable company, solid equipment. The wheel loader was exactly what we needed. Delivery was slightly delayed but the team communicated well and sorted it quickly."</div>
+      <div class="review-author"><div class="author-avatar">NT</div><div><div class="author-name">Nomvula Tshwala</div><div class="author-role">Project Director, TerraForm Build</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"Used IronEdge for our rock-drilling contract in the Boland. The rig performed flawlessly across 6 weeks. Breakdown support is genuinely 24/7 &mdash; technician on site within 3 hours."</div>
+      <div class="review-author"><div class="author-avatar">AK</div><div><div class="author-name">Andr&eacute; Klopper</div><div class="author-role">Operations Manager, Geo-Tech SA</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">Request a Quote</h2>
+  <div class="contact-inner">
+    <div>
+      <p class="section-sub" style="margin-bottom:2.5rem;">Fill in the form and our team will respond within 2 business hours with availability and pricing.</p>
+      <div class="contact-info-block"><div class="contact-label">Phone</div><div class="contact-val"><a href="tel:+27215551234">+27 21 555 1234</a></div></div>
+      <div class="contact-info-block"><div class="contact-label">Email</div><div class="contact-val"><a href="mailto:hire@ironedge.co.za">hire@ironedge.co.za</a></div></div>
+      <div class="contact-info-block"><div class="contact-label">Address</div><div class="contact-val">14 Industrial Road, Blackheath, Cape Town, 7580</div></div>
+      <div class="contact-info-block"><div class="contact-label">Hours</div><div class="contact-val">Mon&ndash;Fri: 07:00&ndash;17:00 &nbsp;&middot;&nbsp; Sat: 07:00&ndash;13:00</div></div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" placeholder="John Smith"></div>
+        <div class="form-group"><label class="form-label">Company</label><input type="text" class="form-input" placeholder="ABC Construction"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" placeholder="+27 ..."></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="you@company.co.za"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Equipment Required</label><input type="text" class="form-input" placeholder="e.g. Hydraulic Excavator, Crane..."></div>
+      <div class="form-group"><label class="form-label">Project Details &amp; Hire Period</label><textarea class="form-input" placeholder="Describe your project, location, and duration..."></textarea></div>
+      <button class="form-submit">Send Enquiry &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<div class="disclaimer-section">
+  <div class="disclaimer-title">Terms &amp; Disclaimers</div>
+  <div class="disclaimer-text">
+    All equipment is hired subject to IronEdge Plant Hire (Pty) Ltd's standard Terms and Conditions of Hire, available on request. All rates quoted are exclusive of VAT and subject to change without notice. Minimum hire periods apply to selected equipment categories. The hirer is responsible for all damage from the time of delivery to collection, fair wear and tear excepted. The hirer must ensure a suitably qualified and licensed operator is present at all times unless an operator is supplied by IronEdge Plant Hire. Equipment must not be used in excess of its rated capacity or for purposes other than those for which it was designed. IronEdge Plant Hire accepts no liability for consequential or indirect losses arising from equipment breakdowns, delays in delivery, or unavailability of equipment. All disputes shall be governed by the laws of the Republic of South Africa and subject to the jurisdiction of the Western Cape Division of the High Court of South Africa.
+  </div>
+  <div class="disclaimer-title">Licences &amp; Registrations</div>
+  <div class="licence-grid">
+    <div><div class="licence-name">Company Registration</div><div class="licence-num">2011/045782/07</div></div>
+    <div><div class="licence-name">VAT Registration</div><div class="licence-num">4720198431</div></div>
+    <div><div class="licence-name">CIDB Registration</div><div class="licence-num">EP7 &middot; CE7</div></div>
+    <div><div class="licence-name">NHBRC Registration</div><div class="licence-num">3445-2019</div></div>
+    <div><div class="licence-name">OHS Compliance</div><div class="licence-num">Dept. of Labour &middot; 2025</div></div>
+    <div><div class="licence-name">BBBEE Level</div><div class="licence-num">Level 2 Contributor</div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Iron<span>Edge</span> Plant Hire</div>
+  <div class="footer-copy">&copy; 2026 IronEdge Plant Hire (Pty) Ltd. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#equipment">Equipment</a>
+    <a href="#contact">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Hire</a>
+  </div>
+</footer>
+
+</body>
+</html>
